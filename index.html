@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Defensa Civil de Chile – Concón</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #003366;
+      scroll-behavior: smooth;
+    }
+    section {
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .portada {
+      background: linear-gradient(135deg, #003366, #ff8c00);
+      color: white;
+    }
+    h1 { font-size: 48px; margin-bottom: 10px; }
+    h2 { font-size: 26px; margin-top: 0; }
+    form {
+      background: white;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: left;
+      color: #003366;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      background: #ff8c00;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #e67e00; }
+    .btn-reserva { background:#003366; }
+    .btn-reserva:hover { background:#002244; }
+    .arrow {
+      margin-top: 40px;
+      font-size: 40px;
+      color: white;
+      text-decoration: none;
+      animation: bounce 1.5s infinite;
+    }
+    .arrow.blue { color: #003366; }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(10px); }
+      60% { transform: translateY(5px); }
+    }
+    .slogan {
+      background: #003366;
+      color: white;
+      font-size: 52px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<section id="inicio" class="portada">
+  <h1>Defensa Civil de Chile</h1>
+  <h2>Sede Local Concón</h2>
+  <p>Voluntariado al servicio de la comunidad</p>
+  <a href="#inscripcion" class="arrow">⬇</a>
+</section>
+
+<section id="inscripcion">
+  <h1 style="color:#ff8c00;">Formulario de Inscripción</h1>
+  <p style="color:#003366; font-weight:bold;">Contacto principal: Instructor Mayor Gutiérrez</p>
+
+  <form onsubmit="enviarWhatsApp(event)">
+    <label>Nombre completo</label>
+    <input type="text" id="nombre" required>
+
+    <label>RUT</label>
+    <input type="text" id="rut" placeholder="12.345.678-9" required>
+
+    <label>Comuna</label>
+    <input type="text" id="comuna" required>
+
+    <label>Experiencias</label>
+    <textarea id="experiencia" rows="5"></textarea>
+
+    <button type="submit">Enviar a Instructor Mayor Gutiérrez (Principal)</button>
+    <button type="button" class="btn-reserva" onclick="enviarWhatsAppReserva()">Enviar a WhatsApp de Reserva</button>
+  </form>
+
+  <a href="#slogan" class="arrow blue">⬇</a>
+</section>
+
+<section id="slogan" class="slogan">
+  RENDIRSE JAMÁS
+</section>
+
+<script>
+  function construirMensaje() {
+    const nombre = document.getElementById('nombre').value;
+    const rut = document.getElementById('rut').value;
+    const comuna = document.getElementById('comuna').value;
+    const experiencia = document.getElementById('experiencia').value;
+
+    return `INSCRIPCIÓN DEFENSA CIVIL CONCÓN%0A%0A` +
+           `Nombre: ${nombre}%0A` +
+           `RUT: ${rut}%0A` +
+           `Comuna: ${comuna}%0A` +
+           `Experiencia: ${experiencia}`;
+  }
+
+  function enviarWhatsApp(e) {
+    e.preventDefault();
+    const mensaje = construirMensaje();
+    window.open(`https://wa.me/56930708721?text=${mensaje}`, '_blank');
+  }
+
+  function enviarWhatsAppReserva() {
+    const mensaje = construirMensaje();
+    window.open(`https://wa.me/56983907108?text=${mensaje}`, '_blank');
+  }
+
+  // DESLIZAR EN CELULAR
+  let startY = 0;
+  let endY = 0;
+
+  document.addEventListener('touchstart', e => {
+    startY = e.changedTouches[0].screenY;
+  });
+
+  document.addEventListener('touchend', e => {
+    endY = e.changedTouches[0].screenY;
+    const diff = startY - endY;
+    if (diff > 50) window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+    if (diff < -50) window.scrollBy({ top: -window.innerHeight, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
